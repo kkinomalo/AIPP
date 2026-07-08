@@ -1,0 +1,62 @@
+{
+  "id": 4,
+  "title": "나랏말싸미 풀이",
+  "category": "Reverse Engineering / VM Analysis",
+  "description": "program.txt 외부 파일을 함께 사용하는 리버싱 문제를 분석한 풀이입니다. 한글 문자 데이터를 초성, 중성, 종성으로 분해하여 2차원 스택 기반 VM 명령어로 해석하고, 입력 검증 구조를 추적해 최종 입력을 도출했습니다.",
+  "role": "VM 구조 분석, 한글 유니코드 디코딩 로직 분석, 입력 소비 순서 추적, 스도쿠 형태 제약 해결",
+  "period": "2026",
+  "analysis_target": "main binary + program.txt",
+  "vulnerability_type": "CTF Reverse Engineering",
+  "tech_stack": [
+    "IDA",
+    "Kali Linux",
+    "C/C++",
+    "UTF-8",
+    "Hangul Unicode",
+    "VM Analysis",
+    "Backtracking",
+    "Sudoku Logic"
+  ],
+  "features": [
+    "program.txt를 인자로 받아야 정상 실행되는 구조 분석",
+    "read_map 함수에서 UTF-8 한글 문자를 읽어 2차원 맵으로 변환하는 과정 분석",
+    "decode_code_point 함수를 통해 UTF-8 바이트 시퀀스가 유니코드 코드 포인트로 복원되는 과정 확인",
+    "한글 유니코드 값을 초성, 중성, 종성으로 분해하는 로직 분석",
+    "초성을 opcode, 중성을 이동 방향과 거리, 종성을 연산 값으로 사용하는 VM 구조 파악",
+    "input[take++] 형태로 입력이 VM 실행 중 순차적으로 소비되는 방식 추적",
+    "30030의 소인수분해를 통해 2, 3, 5, 7, 11, 13 값 집합 유도",
+    "6x6 스도쿠 형태의 조건을 백트래킹으로 해결"
+  ],
+  "key_findings": [
+    "program.txt는 단순 데이터 파일이 아니라 VM 명령어 맵 역할을 수행함",
+    "한글 문자는 UTF-8 3바이트 구조를 이용해 코드 포인트로 복원됨",
+    "코드 포인트는 초성, 중성, 종성으로 분해되어 VM 명령어처럼 사용됨",
+    "VM은 시작 위치 (0,0)에서 2차원 좌표 이동과 스택 기반 연산을 수행함",
+    "사용자 입력은 17바이트이며 %2x 형식으로 두 글자씩 1바이트로 읽힘",
+    "검증 로직은 6x6 스도쿠와 유사하며 각 행, 열, 2x3 블록에 2, 3, 5, 7, 11, 13이 한 번씩 등장해야 함",
+    "입력은 빈칸 순서가 아니라 VM에서 take가 증가하는 순서대로 배치해야 함"
+  ],
+  "ioc_summary": [],
+  "mitigation": [],
+  "learned": [
+    "외부 파일이 실행 로직의 일부로 사용될 수 있음을 확인함",
+    "문자 인코딩 분석이 리버싱 문제의 핵심이 될 수 있음을 학습함",
+    "VM 문제는 명령어 해석, 상태 변화, 입력 소비 순서를 함께 추적해야 함",
+    "수학적 조건을 파악하면 복잡한 VM 검증도 제약 조건 문제로 바꿀 수 있음",
+    "입력값은 표면적인 입력 순서가 아니라 실제 VM 실행 중 소비되는 순서를 기준으로 구성해야 함"
+  ],
+  "result": "최종 입력은 0b070d02050b070d03070b070d05030305 형태로 도출되었습니다.",
+  "tags": [
+    "나랏말싸미",
+    "Reverse Engineering",
+    "VM",
+    "Hangul",
+    "Unicode",
+    "UTF-8",
+    "Sudoku",
+    "Backtracking",
+    "CTF"
+  ],
+  "link": "#",
+  "image": "assets/project-04.png"
+}

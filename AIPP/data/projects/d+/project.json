@@ -1,0 +1,32 @@
+{
+  "id": "d-plus",
+  "title": "D Plus",
+  "category": "Security Monitoring",
+  "description": "불법 웹사이트 및 특정 웹사이트 이용 정황을 탐지하고, 교내 커뮤니티 환경에서 악성 댓글 작성자를 식별하기 위한 보안 모니터링 시스템입니다.",
+  "role": "팀 프로젝트 / 메인 프로그램 구현",
+  "period": "2025",
+  "team": "팀 프로젝트",
+  "tech_stack": ["Python", "Backend", "Frontend", "Encryption", "Monitoring"],
+  "features": [
+    "특정 웹사이트 이용 정황 탐지",
+    "교내 게시글 플랫폼의 악성 댓글 작성자 식별 보조",
+    "백신형 모니터링 프로그램 구조 설계",
+    "프론트엔드와 백엔드 연동",
+    "암호화 및 데이터 처리 기능 연동"
+  ],
+  "learned": [
+    "보안 모니터링 시스템의 전체 구조를 설계하는 방법을 학습했습니다.",
+    "사용자 행위 탐지 기능을 구현할 때 개인정보 보호와 윤리적 기준이 중요하다는 점을 배웠습니다.",
+    "팀 프로젝트에서 역할 분담과 백엔드, 프론트엔드 연동 과정을 경험했습니다."
+  ],
+  "summary_for_rag": "D Plus는 불법 웹사이트 및 특정 웹사이트 사용 정황을 탐지하고 교내 커뮤니티의 악성 댓글 작성자를 식별하기 위한 보안 모니터링 프로젝트입니다.",
+  "tags": ["Security", "Monitoring", "Python", "Team Project", "Detection"],
+  "link": "https://github.com/Kowntaewook/D_Plus",
+  "image": "assets/projects/d-plus-main.png",
+  "images": [
+    {
+      "path": "assets/projects/d-plus-main.png",
+      "caption": "D Plus 프로젝트의 메인 화면 또는 시스템 구조 이미지입니다."
+    }
+  ]
+}

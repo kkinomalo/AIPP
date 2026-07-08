@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CYBER MISSION ROOM</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --bg: #05060a;
+      --panel: rgba(12, 16, 32, 0.92);
+      --panel-strong: #0c1020;
+      --line: #8cffb3;
+      --cyan: #88dfff;
+      --pink: #d564ff;
+      --yellow: #f5d85d;
+      --red: #ff4b6e;
+      --text: #f2f7ff;
+      --muted: #98a2ba;
+      --border: rgba(140, 255, 179, 0.3);
+      --shadow: 0 0 28px rgba(140, 255, 179, 0.08);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: Consolas, "Segoe UI", "Noto Sans KR", monospace;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 12%, rgba(213, 100, 255, 0.16), transparent 24%),
+        radial-gradient(circle at 84% 20%, rgba(136, 223, 255, 0.12), transparent 24%),
+        radial-gradient(circle at 50% 90%, rgba(140, 255, 179, 0.08), transparent 26%),
+        #04060b;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(140, 255, 179, 0.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(140, 255, 179, 0.055) 1px, transparent 1px);
+      background-size: 46px 46px;
+      pointer-events: none;
+      z-index: -2;
+      mask-image: linear-gradient(to bottom, black, rgba(0, 0, 0, 0.25));
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.025),
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 5px
+      );
+      pointer-events: none;
+      opacity: 0.08;
+      z-index: -1;
+    }
+
+    body,
+    h1, h2, h3, h4, h5, h6,
+    p, span, strong, small, div,
+    a, button, label {
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    input,
+    textarea {
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    ::selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    ::-moz-selection {
+      background: transparent;
+      color: inherit;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .shell {
+      width: min(1360px, calc(100% - 28px));
+      margin: 22px auto 0;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      overflow: hidden;
+      background: rgba(6, 10, 20, 0.82);
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(140, 255, 179, 0.18);
+      background: linear-gradient(90deg, rgba(140, 255, 179, 0.06), rgba(136, 223, 255, 0.04));
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 58px;
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--line), var(--cyan));
+      color: #00110a;
+      font-weight: 1000;
+      font-size: 1.7rem;
+      box-shadow:
+        0 0 28px rgba(140, 255, 179, 0.3),
+        4px 4px 0 #000;
+      flex: 0 0 auto;
+    }
+
+    .brand span {
+      font-size: clamp(1.2rem, 2vw, 2.2rem);
+      font-weight: 1000;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav a,
+    .theme-toggle {
+      height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 900;
+      cursor: pointer;
+      transition: 0.16s ease;
+    }
+
+    .nav a:hover,
+    .theme-toggle:hover {
+      background: rgba(140, 255, 179, 0.12);
+      border-color: var(--border);
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .theme-toggle span:first-child {
+      color: var(--yellow);
+    }
+
+    .search-strip {
+      padding: 18px 22px;
+      border-bottom: 1px solid rgba(140, 255, 179, 0.14);
+      background: rgba(5, 8, 18, 0.72);
+    }
+
+    .search-box {
+      display: grid;
+      grid-template-columns: 1fr 150px;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .search-input-wrap {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      height: 58px;
+      border: 1px solid rgba(140, 255, 179, 0.22);
+      border-radius: 16px;
+      outline: none;
+      padding: 0 18px 0 52px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      transition: 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: rgba(140, 255, 179, 0.48);
+      box-shadow: 0 0 0 4px rgba(140, 255, 179, 0.08);
+    }
+
+    .search-input::placeholder {
+      color: #73809d;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--line);
+      font-size: 1.2rem;
+      pointer-events: none;
+    }
+
+    .search-count {
+      height: 58px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(140, 255, 179, 0.2);
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--yellow);
+      font-weight: 1000;
+      font-size: 0.95rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 22px;
+      padding: 20px;
+      min-height: calc(100vh - 170px);
+    }
+
+    .hero-card,
+    .map-card,
+    .section-card,
+    .mission-card,
+    .modal-box {
+      border: 1px solid var(--border);
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent),
+        rgba(10, 14, 28, 0.92);
+      border-radius: 22px;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.035),
+        0 20px 80px rgba(0, 0, 0, 0.36);
+    }
+
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      min-height: 620px;
+      padding: 64px 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 16% 12%, rgba(140, 255, 179, 0.1), transparent 26%),
+        radial-gradient(circle at 84% 16%, rgba(136, 223, 255, 0.07), transparent 26%);
+      pointer-events: none;
+    }
+
+    .chapter {
+      color: var(--line);
+      font-size: 0.95rem;
+      font-weight: 1000;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(3.1rem, 7vw, 7rem);
+      line-height: 0.94;
+      letter-spacing: -0.07em;
+      margin-bottom: 26px;
+      text-shadow:
+        0 0 18px rgba(140, 255, 179, 0.1),
+        5px 5px 0 #000;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff, var(--line), var(--cyan));
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .desc {
+      max-width: 760px;
+      color: var(--text);
+      font-size: 1.05rem;
+      line-height: 1.9;
+      position: relative;
+      z-index: 1;
+    }
+
+    .map-card {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-height: 620px;
+    }
+
+    .window-title {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--line);
+      font-weight: 1000;
+      letter-spacing: 0.08em;
+    }
+
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .key {
+      min-width: 28px;
+      height: 28px;
+      display: grid;
+      place-items: center;
+      border-radius: 8px;
+      color: #00110a;
+      background: var(--yellow);
+      box-shadow: 2px 2px 0 #000;
+      font-weight: 1000;
+      font-size: 0.84rem;
+    }
+
+    .map-grid {
+      position: relative;
+      flex: 1;
+      min-height: 470px;
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      background:
+        radial-gradient(circle at 50% 50%, rgba(140, 255, 179, 0.08), transparent 34%),
+        rgba(0, 0, 0, 0.2);
+    }
+
+    .tile {
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .node {
+      cursor: pointer;
+      position: relative;
+      z-index: 2;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 8px;
+      border-radius: 16px;
+      border: 1px solid rgba(140, 255, 179, 0.34);
+      background:
+        linear-gradient(135deg, rgba(140, 255, 179, 0.12), rgba(136, 223, 255, 0.08)),
+        rgba(0, 0, 0, 0.36);
+      color: var(--text);
+      font-weight: 1000;
+      font-size: 0.78rem;
+      transition: 0.16s ease;
+      box-shadow: 0 0 18px rgba(140, 255, 179, 0.08);
+      font-family: inherit;
+    }
+
+    .node:hover,
+    .node.active {
+      transform: translateY(-2px);
+      border-color: var(--yellow);
+      box-shadow: 0 0 24px rgba(245, 216, 93, 0.18);
+    }
+
+    .node span {
+      display: block;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+
+    .player {
+      z-index: 4;
+      display: grid;
+      place-items: center;
+      border-radius: 18px;
+      border: 2px solid #fff;
+      background: linear-gradient(135deg, var(--pink), var(--cyan));
+      color: white;
+      font-size: 2rem;
+      font-weight: 1000;
+      text-shadow: 3px 3px 0 #000;
+      box-shadow:
+        0 0 24px rgba(213, 100, 255, 0.38),
+        4px 4px 0 #000;
+      transition: 0.12s ease;
+    }
+
+    .active-quest {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      min-height: 96px;
+    }
+
+    .active-quest strong {
+      color: var(--yellow);
+    }
+
+    .active-quest p {
+      margin-top: 6px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    main {
+      width: min(1360px, calc(100% - 28px));
+      margin: 0 auto;
+      padding-bottom: 80px;
+    }
+
+    #projects {
+      scroll-margin-top: 24px;
+    }
+
+    .section-card {
+      margin-top: 24px;
+      padding: 26px;
+    }
+
+    .section-head {
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+      line-height: 1;
+      letter-spacing: -0.06em;
+      text-shadow: 4px 4px 0 #000;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 18px;
+    }
+
+    .mission-card {
+      overflow: hidden;
+      transition: 0.16s ease;
+    }
+
+    .mission-card:hover {
+      transform: translate(-3px, -3px);
+      box-shadow:
+        8px 8px 0 #000,
+        0 0 28px rgba(140, 255, 179, 0.12);
+    }
+
+    .mission-card.search-focus {
+      outline: 2px solid var(--yellow);
+      border-color: var(--yellow);
+      animation: searchPulse 1.15s ease-in-out 2;
+      box-shadow:
+        8px 8px 0 #000,
+        0 0 34px rgba(245, 216, 93, 0.28);
+    }
+
+    @keyframes searchPulse {
+      0%, 100% {
+        transform: translate(0, 0);
+      }
+
+      50% {
+        transform: translate(-4px, -4px);
+      }
+    }
+
+    .mission-cover {
+      position: relative;
+      height: 220px;
+      background:
+        linear-gradient(135deg, rgba(213, 100, 255, 0.74), rgba(136, 223, 255, 0.74));
+      overflow: hidden;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .mission-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rank {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--yellow);
+      color: #111;
+      font-weight: 1000;
+      font-size: 0.92rem;
+      box-shadow: 4px 4px 0 #000;
+    }
+
+    .mission-body {
+      padding: 18px;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .meta {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 255, 179, 0.24);
+      background: rgba(140, 255, 179, 0.07);
+      color: var(--line);
+      font-size: 0.8rem;
+      font-weight: 1000;
+    }
+
+    .mission-body h3 {
+      font-size: 1.25rem;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .mission-body p {
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 0.94rem;
+    }
+
+    .role-box {
+      margin: 14px 0 0;
+      padding: 12px;
+      border-left: 4px solid var(--yellow);
+      background: rgba(245, 216, 93, 0.07);
+      border-radius: 12px;
+      color: #f7ebba;
+      font-size: 0.9rem;
+      line-height: 1.65;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin: 14px 0;
+    }
+
+    .tag {
+      padding: 5px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.05);
+      color: #dfffee;
+      font-size: 0.75rem;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .small-btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 12px;
+      color: #00110a;
+      background: linear-gradient(135deg, var(--line), var(--cyan));
+      font-family: inherit;
+      font-weight: 1000;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    .small-btn.ghost {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .loading,
+    .empty,
+    .error {
+      grid-column: 1 / -1;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(0, 0, 0, 0.22);
+      color: var(--muted);
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 34px 0 70px;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.74);
+      z-index: 20000;
+    }
+
+    .modal.open {
+      display: grid;
+    }
+
+    .modal-box {
+      width: min(1080px, 100%);
+      max-height: 84vh;
+      overflow: auto;
+      padding: 0;
+    }
+
+    .modal-top {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 0;
+      padding: 20px 22px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      background:
+        linear-gradient(90deg, rgba(140, 255, 179, 0.12), rgba(136, 223, 255, 0.06)),
+        rgba(10, 14, 28, 0.96);
+      backdrop-filter: blur(12px);
+    }
+
+    .modal-top h3 {
+      font-size: 1.55rem;
+    }
+
+    .close {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--yellow);
+      color: #111;
+      font-weight: 1000;
+      font-family: inherit;
+    }
+
+    .report-grid {
+      display: grid;
+      gap: 14px;
+      padding: 22px;
+    }
+
+    .report-overview {
+      padding: 22px;
+      border-radius: 18px;
+      border: 1px solid rgba(140, 255, 179, 0.25);
+      background:
+        radial-gradient(circle at top left, rgba(140, 255, 179, 0.1), transparent 32%),
+        rgba(255, 255, 255, 0.045);
+    }
+
+    .report-kicker {
+      color: var(--line);
+      font-size: 0.78rem;
+      font-weight: 1000;
+      letter-spacing: 0.16em;
+      margin-bottom: 8px;
+    }
+
+    .report-overview h4 {
+      font-size: clamp(1.5rem, 3vw, 2.4rem);
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .report-overview p {
+      color: var(--muted);
+      line-height: 1.85;
+      word-break: keep-all;
+    }
+
+    .report-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .report-badges span {
+      padding: 7px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(140, 255, 179, 0.26);
+      background: rgba(140, 255, 179, 0.08);
+      color: var(--line);
+      font-size: 0.78rem;
+      font-weight: 1000;
+    }
+
+    .report-section {
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.035);
+    }
+
+    .report-section.important {
+      border-left: 4px solid var(--yellow);
+      background:
+        linear-gradient(90deg, rgba(245, 216, 93, 0.08), rgba(255, 255, 255, 0.035));
+    }
+
+    .report-section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .report-section-title span {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: #111;
+      background: var(--yellow);
+      font-weight: 1000;
+      box-shadow: 2px 2px 0 #000;
+    }
+
+    .report-section-title strong {
+      color: var(--text);
+      font-size: 1.05rem;
+    }
+
+    .report-section-desc {
+      color: var(--muted);
+      font-size: 0.86rem;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .report-content p {
+      color: var(--text);
+      line-height: 1.9;
+      word-break: keep-all;
+      margin: 8px 0;
+    }
+
+    .report-list {
+      display: grid;
+      gap: 8px;
+      padding-left: 20px;
+    }
+
+    .report-list li {
+      color: var(--text);
+      line-height: 1.75;
+      word-break: keep-all;
+    }
+
+    .report-code {
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--line);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      overflow-x: auto;
+    }
+
+    .report-link {
+      display: inline-flex;
+      width: fit-content;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--line), var(--cyan));
+      color: #00110a;
+      font-weight: 1000;
+      box-shadow: 3px 3px 0 #000;
+    }
+
+    #chatbot-widget {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      z-index: 30000;
+      width: 400px;
+      max-width: calc(100vw - 24px);
+      font-family: Consolas, "Segoe UI", "Noto Sans KR", monospace;
+    }
+
+    .rag-terminal,
+    .rag-terminal * {
+      box-sizing: border-box;
+    }
+
+    .rag-open {
+      width: 100%;
+      height: 64px;
+      display: grid;
+      grid-template-columns: 42px 1fr 30px;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid rgba(140, 255, 179, 0.45);
+      border-radius: 18px;
+      padding: 0 14px;
+      background:
+        radial-gradient(circle at top left, rgba(140, 255, 179, 0.18), transparent 40%),
+        rgba(5, 8, 18, 0.98);
+      color: #f2f7ff;
+      box-shadow:
+        0 0 34px rgba(140, 255, 179, 0.14),
+        6px 6px 0 rgba(0, 0, 0, 0.7);
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+    }
+
+    .rag-icon {
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      color: #00110a;
+      background: linear-gradient(135deg, var(--line), var(--cyan));
+      font-weight: 1000;
+    }
+
+    .rag-open-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .rag-open-text strong {
+      font-size: 0.96rem;
+      color: #f2f7ff;
+      letter-spacing: 0.04em;
+    }
+
+    .rag-open-text small {
+      color: #94a3b8;
+      font-size: 0.72rem;
+    }
+
+    .rag-plus {
+      color: var(--line);
+      font-size: 1.25rem;
+      font-weight: 1000;
+    }
+
+    .rag-panel {
+      display: none;
+      height: 520px;
+      max-height: calc(100vh - 48px);
+      border: 1px solid rgba(140, 255, 179, 0.45);
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(140, 255, 179, 0.13), transparent 35%),
+        rgba(5, 8, 18, 0.99);
+      box-shadow:
+        0 0 38px rgba(140, 255, 179, 0.14),
+        8px 8px 0 rgba(0, 0, 0, 0.75);
+    }
+
+    .rag-terminal.open .rag-open {
+      display: none;
+    }
+
+    .rag-terminal.open .rag-panel {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .rag-header {
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
+      border-bottom: 1px solid rgba(140, 255, 179, 0.2);
+      background:
+        linear-gradient(90deg, rgba(140, 255, 179, 0.12), rgba(136, 223, 255, 0.08)),
+        #0c1020;
+    }
+
+    .rag-header strong {
+      display: block;
+      color: #eafff5;
+      font-size: 0.95rem;
+      letter-spacing: 0.05em;
+    }
+
+    .rag-header small {
+      display: block;
+      color: #94a3b8;
+      font-size: 0.72rem;
+      margin-top: 3px;
+    }
+
+    .rag-close {
+      width: 30px;
+      height: 30px;
+      border: 1px solid rgba(140, 255, 179, 0.3);
+      border-radius: 9px;
+      color: var(--line);
+      background: rgba(140, 255, 179, 0.06);
+      cursor: pointer;
+      font-weight: 1000;
+      font-family: inherit;
+    }
+
+    .rag-messages {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .rag-msg {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rag-msg.user {
+      align-items: flex-end;
+    }
+
+    .rag-msg.bot {
+      align-items: flex-start;
+    }
+
+    .rag-label {
+      color: var(--yellow);
+      font-size: 0.7rem;
+      font-weight: 1000;
+      letter-spacing: 0.08em;
+    }
+
+    .rag-msg.user .rag-label {
+      color: var(--cyan);
+    }
+
+    .rag-msg p {
+      max-width: 100%;
+      padding: 11px 12px;
+      border-radius: 13px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      font-size: 0.88rem;
+      margin: 0;
+    }
+
+    .rag-msg.bot p {
+      color: #f2f7ff;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .rag-msg.user p {
+      color: #00110a;
+      background: linear-gradient(135deg, var(--line), var(--cyan));
+      border: none;
+      font-weight: 900;
+    }
+
+    .rag-form {
+      display: grid;
+      grid-template-columns: 1fr 82px;
+      border-top: 1px solid rgba(140, 255, 179, 0.18);
+      background: #0c1020;
+    }
+
+    .rag-form input {
+      min-width: 0;
+      height: 50px;
+      padding: 0 13px;
+      border: none;
+      outline: none;
+      color: #f2f7ff;
+      background: transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+    }
+
+    .rag-form input::placeholder {
+      color: #6f7d98;
+    }
+
+    .rag-form button {
+      height: 50px;
+      border: none;
+      color: #00110a;
+      background: linear-gradient(135deg, var(--line), var(--cyan));
+      font-family: inherit;
+      font-weight: 1000;
+      cursor: pointer;
+    }
+
+    body[data-theme="light"] {
+      --bg: #f5f8ff;
+      --panel: rgba(255, 255, 255, 0.9);
+      --panel-strong: #ffffff;
+      --line: #17a36a;
+      --cyan: #1f85d6;
+      --pink: #9b5de5;
+      --yellow: #b7791f;
+      --red: #e54865;
+      --text: #111827;
+      --muted: #536174;
+      --border: rgba(23, 163, 106, 0.28);
+      --shadow: 0 0 28px rgba(23, 163, 106, 0.12);
+      background:
+        radial-gradient(circle at 16% 12%, rgba(155, 93, 229, 0.13), transparent 24%),
+        radial-gradient(circle at 84% 20%, rgba(31, 133, 214, 0.12), transparent 24%),
+        radial-gradient(circle at 50% 90%, rgba(23, 163, 106, 0.09), transparent 26%),
+        #f5f8ff;
+      color: var(--text);
+    }
+
+    body[data-theme="light"]::before {
+      background-image:
+        linear-gradient(rgba(23, 163, 106, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 163, 106, 0.08) 1px, transparent 1px);
+    }
+
+    body[data-theme="light"]::after {
+      opacity: 0.035;
+    }
+
+    body[data-theme="light"] .shell,
+    body[data-theme="light"] .hero-card,
+    body[data-theme="light"] .map-card,
+    body[data-theme="light"] .section-card,
+    body[data-theme="light"] .mission-card,
+    body[data-theme="light"] .modal-box {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.46)),
+        rgba(255, 255, 255, 0.92);
+      border-color: rgba(23, 163, 106, 0.28);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.7),
+        0 18px 60px rgba(31, 41, 55, 0.13);
+    }
+
+    body[data-theme="light"] .topbar,
+    body[data-theme="light"] .search-strip {
+      background: rgba(255, 255, 255, 0.74);
+      border-color: rgba(23, 163, 106, 0.18);
+    }
+
+    body[data-theme="light"] .nav a,
+    body[data-theme="light"] .theme-toggle,
+    body[data-theme="light"] .search-count,
+    body[data-theme="light"] .active-quest,
+    body[data-theme="light"] .report-overview,
+    body[data-theme="light"] .report-section {
+      background: rgba(255, 255, 255, 0.72);
+      border-color: rgba(23, 163, 106, 0.2);
+      color: var(--text);
+    }
+
+    body[data-theme="light"] .search-input {
+      background: rgba(255, 255, 255, 0.8);
+      border-color: rgba(23, 163, 106, 0.22);
+      color: var(--text);
+    }
+
+    body[data-theme="light"] .search-input::placeholder,
+    body[data-theme="light"] .rag-form input::placeholder {
+      color: #7b8798;
+    }
+
+    body[data-theme="light"] h1,
+    body[data-theme="light"] .section-head h2 {
+      text-shadow:
+        0 0 16px rgba(23, 163, 106, 0.12),
+        4px 4px 0 rgba(17, 24, 39, 0.16);
+    }
+
+    body[data-theme="light"] .desc,
+    body[data-theme="light"] .section-head p,
+    body[data-theme="light"] .mission-body p,
+    body[data-theme="light"] .active-quest p,
+    body[data-theme="light"] .report-overview p,
+    body[data-theme="light"] .report-section-desc {
+      color: var(--muted);
+    }
+
+    body[data-theme="light"] .map-grid {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(23, 163, 106, 0.08), transparent 34%),
+        rgba(255, 255, 255, 0.46);
+    }
+
+    body[data-theme="light"] .tile {
+      background: rgba(23, 163, 106, 0.035);
+      border-color: rgba(23, 163, 106, 0.1);
+    }
+
+    body[data-theme="light"] .node {
+      background:
+        linear-gradient(135deg, rgba(23, 163, 106, 0.12), rgba(31, 133, 214, 0.08)),
+        rgba(255, 255, 255, 0.78);
+      color: var(--text);
+    }
+
+    body[data-theme="light"] .role-box {
+      background: rgba(183, 121, 31, 0.09);
+      color: #6f4b13;
+    }
+
+    body[data-theme="light"] .tag,
+    body[data-theme="light"] .meta,
+    body[data-theme="light"] .report-badges span {
+      background: rgba(23, 163, 106, 0.08);
+      border-color: rgba(23, 163, 106, 0.2);
+      color: #0f7a4e;
+    }
+
+    body[data-theme="light"] .modal-top {
+      background:
+        linear-gradient(90deg, rgba(23, 163, 106, 0.12), rgba(31, 133, 214, 0.06)),
+        rgba(255, 255, 255, 0.96);
+    }
+
+    body[data-theme="light"] .report-content p,
+    body[data-theme="light"] .report-list li {
+      color: var(--text);
+    }
+
+    body[data-theme="light"] .report-code {
+      background: rgba(17, 24, 39, 0.06);
+      color: #0f7a4e;
+    }
+
+    body[data-theme="light"] .rag-open,
+    body[data-theme="light"] .rag-panel {
+      background:
+        radial-gradient(circle at top left, rgba(23, 163, 106, 0.13), transparent 35%),
+        rgba(255, 255, 255, 0.98);
+      border-color: rgba(23, 163, 106, 0.32);
+      color: var(--text);
+    }
+
+    body[data-theme="light"] .rag-header,
+    body[data-theme="light"] .rag-form {
+      background: #ffffff;
+      border-color: rgba(23, 163, 106, 0.18);
+    }
+
+    body[data-theme="light"] .rag-header strong,
+    body[data-theme="light"] .rag-open-text strong {
+      color: var(--text);
+    }
+
+    body[data-theme="light"] .rag-header small,
+    body[data-theme="light"] .rag-open-text small {
+      color: var(--muted);
+    }
+
+    body[data-theme="light"] .rag-msg.bot p {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.78);
+      border-color: rgba(23, 163, 106, 0.18);
+    }
+
+    body[data-theme="light"] .rag-form input {
+      color: var(--text);
+      background: transparent;
+    }
+
+    @media (max-width: 1120px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .topbar {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .nav {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .search-box {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        padding: 34px 26px;
+        min-height: 520px;
+      }
+
+      .map-card {
+        min-height: 560px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .shell,
+      main {
+        width: min(100% - 14px, 1360px);
+      }
+
+      .brand-mark {
+        width: 50px;
+        height: 50px;
+        font-size: 1.4rem;
+      }
+
+      .brand span {
+        font-size: 1rem;
+      }
+
+      h1 {
+        font-size: 3.2rem;
+      }
+
+      .hero-card {
+        padding: 28px 18px;
+      }
+
+      .map-grid {
+        min-height: 360px;
+        gap: 6px;
+      }
+
+      .node {
+        font-size: 0.62rem;
+      }
+
+      .node span {
+        font-size: 1.2rem;
+      }
+
+      .player {
+        font-size: 1.35rem;
+      }
+
+      #chatbot-widget {
+        right: 10px;
+        bottom: 10px;
+        width: calc(100vw - 20px);
+      }
+
+      .rag-panel {
+        height: min(520px, calc(100vh - 24px));
+      }
+    }
+
+    /* ===== Map 5 Project Fix ===== */
+    .node .node-title {
+      display: block;
+      max-width: 100%;
+      line-height: 1.35;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-style: normal;
+    }
+
+  </style>
+</head>
+
+<body>
+  <div class="shell" id="home">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">JW</div>
+        <span>CYBER_MISSION_ROOM</span>
+      </div>
+
+      <nav class="nav">
+        <a href="#home">HOME</a>
+        <a href="#map">MAP</a>
+        <a href="#projects">PROJECTS</a>
+
+        <button class="theme-toggle" id="theme-toggle" type="button">
+          <span id="theme-icon">☀</span>
+          <span id="theme-text">LIGHT</span>
+        </button>
+      </nav>
+    </header>
+
+    <div class="search-strip">
+      <div class="search-box">
+        <div class="search-input-wrap">
+          <span class="search-icon">⌕</span>
+          <input
+            id="project-search"
+            class="search-input"
+            type="text"
+            placeholder="프로젝트 검색... (예: D Plus, Open Redirect, Malware)"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="search-count" id="search-count">PROJECTS 0</div>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="hero-card">
+        <p class="chapter">SECURITY PORTFOLIO · CTF MODE</p>
+
+        <h1>
+          JIWAN<br />
+          <span class="gradient-text">CTF</span><br />
+          PORTFOLIO
+        </h1>
+
+        <p class="desc">
+          보안 프로젝트 3개를 JSON 필드로 구조화하고,
+          VectorDB 유사도 검색 기반 RAG 챗봇이 참조할 수 있는
+          포트폴리오 데이터로 정리했습니다.
+        </p>
+      </div>
+
+      <div class="map-card" id="map">
+        <div class="window-title">
+          <span>INTERACTIVE QUEST MAP</span>
+          <div class="controls">
+            <span class="key">W</span>
+            <span class="key">A</span>
+            <span class="key">S</span>
+            <span class="key">D</span>
+            <span class="key">E</span>
+          </div>
+        </div>
+
+        <div class="map-grid" id="map-grid"></div>
+
+        <div class="active-quest" id="active-quest">
+          <strong>조작법</strong>
+          <p>WASD 또는 방향키로 이동하고, 노드 위에서 E 또는 Enter를 누르면 상세 정보가 열립니다.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <main>
+    <section class="section-card" id="projects">
+      <div class="section-head">
+        <p class="chapter">MISSION LIST</p>
+        <h2>PROJECT MISSIONS</h2>
+        <p>
+           
+        </p>
+      </div>
+
+      <div class="mission-grid" id="projects-grid">
+        <p class="loading">프로젝트 데이터를 불러오는 중...</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 JIWAN PORTFOLIO · JSON + VECTORDB + RAG
+  </footer>
+
+  <div class="modal" id="modal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="modal-title">Mission Detail</h3>
+        <button class="close" id="close-modal" type="button">CLOSE</button>
+      </div>
+      <div class="detail-grid" id="modal-content"></div>
+    </div>
+  </div>
+
+  <div id="chatbot-widget"></div>
+
+  <script>
+    const API_BASE_URL = "http://localhost:8000";
+
+    const ORDERED_PROJECT_IMAGES = [
+      "assets/project-01.png",
+      "assets/project-02.png",
+      "assets/project-03.png",
+      "assets/project-04.png",
+      "assets/project-05.png"
+    ];
+
+    const state = {
+      projects: [],
+      filteredProjects: [],
+      nodes: [],
+      x: 2,
+      y: 3,
+      selected: null
+    };
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const projects = await loadProjects();
+      state.projects = applyOrderedImages(projects);
+      state.filteredProjects = [...state.projects];
+
+      renderMissions(state.filteredProjects);
+      renderMap(state.projects);
+      updateSearchCount();
+      updatePlayer(false);
+      bindControls();
+      bindModal();
+      bindSearch();
+      createChatbot();
+      setupThemeToggle();
+    });
+
+    async function loadProjects() {
+      const grid = document.getElementById("projects-grid");
+
+      try {
+        const res = await fetch("../data/projects.json?cache=" + Date.now());
+
+        if (!res.ok) {
+          throw new Error("projects.json 로드 실패");
+        }
+
+        const data = await res.json();
+
+        if (!Array.isArray(data)) {
+          throw new Error("projects.json은 배열이어야 합니다.");
+        }
+
+        return data;
+      } catch (err) {
+        console.error(err);
+        grid.innerHTML = '<p class="error">프로젝트 데이터를 불러오지 못했습니다. data/projects.json 경로와 JSON 형식을 확인하세요.</p>';
+        return [];
+      }
+    }
+
+    function applyOrderedImages(projects) {
+      const sorted = [...projects].sort((a, b) => {
+        const aid = Number(a.id);
+        const bid = Number(b.id);
+
+        if (Number.isFinite(aid) && Number.isFinite(bid)) {
+          return aid - bid;
+        }
+
+        if (Number.isFinite(aid)) {
+          return -1;
+        }
+
+        if (Number.isFinite(bid)) {
+          return 1;
+        }
+
+        return String(a.title || "").localeCompare(String(b.title || ""), "ko");
+      });
+
+      return sorted.map((project, index) => ({
+        ...project,
+        displayImage: ORDERED_PROJECT_IMAGES[index] || project.image || ""
+      }));
+    }
+
+    function bindSearch() {
+      const input = document.getElementById("project-search");
+      let searchTimer = null;
+
+      if (!input) {
+        return;
+      }
+
+      input.addEventListener("input", () => {
+        const keyword = input.value.trim().toLowerCase();
+
+        if (!keyword) {
+          state.filteredProjects = [...state.projects];
+          renderMissions(state.filteredProjects);
+          updateSearchCount();
+          clearSearchFocus();
+          return;
+        }
+
+        state.filteredProjects = state.projects.filter((project) => {
+          const haystack = [
+            project.title,
+            project.category,
+            project.description,
+            project.role,
+            project.period,
+            project.analysis_target,
+            project.vulnerability_type,
+            ...(Array.isArray(project.tags) ? project.tags : []),
+            ...(Array.isArray(project.tech_stack) ? project.tech_stack : []),
+            ...(Array.isArray(project.features) ? project.features : []),
+            ...(Array.isArray(project.learned) ? project.learned : []),
+            ...(Array.isArray(project.key_findings) ? project.key_findings : []),
+            ...(Array.isArray(project.mitigation) ? project.mitigation : [])
+          ]
+            .filter(Boolean)
+            .join(" ")
+            .toLowerCase();
+
+          return haystack.includes(keyword);
+        });
+
+        renderMissions(state.filteredProjects);
+        updateSearchCount();
+
+        clearTimeout(searchTimer);
+
+        if (state.filteredProjects.length > 0) {
+          searchTimer = setTimeout(() => {
+            moveToFirstSearchResult();
+          }, 320);
+        }
+      });
+
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+
+          if (state.filteredProjects.length > 0) {
+            moveToFirstSearchResult();
+          }
+        }
+      });
+    }
+
+    function moveToFirstSearchResult() {
+      const section = document.getElementById("projects");
+      const firstCard = document.querySelector("#projects-grid .mission-card");
+
+      if (!section || !firstCard) {
+        return;
+      }
+
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+
+      setTimeout(() => {
+        clearSearchFocus();
+        firstCard.classList.add("search-focus");
+        firstCard.setAttribute("tabindex", "-1");
+        firstCard.focus({ preventScroll: true });
+      }, 420);
+    }
+
+    function clearSearchFocus() {
+      document.querySelectorAll(".mission-card.search-focus").forEach((card) => {
+        card.classList.remove("search-focus");
+      });
+    }
+
+    function updateSearchCount() {
+      const count = document.getElementById("search-count");
+      count.textContent = `PROJECTS ${state.filteredProjects.length}`;
+    }
+
+    function renderMap(projects) {
+      const map = document.getElementById("map-grid");
+      map.innerHTML = "";
+
+      for (let i = 0; i < 35; i++) {
+        const tile = document.createElement("div");
+        tile.className = "tile";
+        map.appendChild(tile);
+      }
+
+      const projectCoords = [
+        { x: 2, y: 2 },
+        { x: 6, y: 2 },
+        { x: 4, y: 4 },
+        { x: 2, y: 4 },
+        { x: 6, y: 4 },
+        { x: 1, y: 3 },
+        { x: 7, y: 3 },
+        { x: 3, y: 5 },
+        { x: 5, y: 5 }
+      ];
+
+      const projectNodes = projects.map((project, index) => {
+        const coords = projectCoords[index] || {
+          x: (index % 7) + 1,
+          y: Math.min(5, Math.floor(index / 7) + 1)
+        };
+
+        return {
+          type: "project",
+          title: project.title || "Mission",
+          icon: getIcon(project.category),
+          x: coords.x,
+          y: coords.y,
+          project,
+          desc: project.description || ""
+        };
+      });
+
+      const sectionNode = {
+        type: "section",
+        title: "PROJECT LIST",
+        icon: "◎",
+        x: 4,
+        y: 2,
+        target: "projects",
+        desc: "프로젝트 카드 영역으로 이동합니다."
+      };
+
+      state.nodes = [sectionNode, ...projectNodes];
+
+      state.nodes.forEach((node) => {
+        const el = document.createElement("button");
+        el.className = "node";
+        el.type = "button";
+        el.style.gridColumn = node.x;
+        el.style.gridRow = node.y;
+
+        const label = getMapNodeLabel(node.title);
+        el.innerHTML = `<span>${node.icon}</span><div class="node-title">${escapeHtml(shorten(label, 22))}</div>`;
+
+        el.addEventListener("click", () => {
+          state.x = node.x;
+          state.y = node.y;
+          state.selected = node;
+          updatePlayer(false);
+          openNode(node);
+        });
+
+        map.appendChild(el);
+        node.el = el;
+      });
+
+      const player = document.createElement("div");
+      player.className = "player";
+      player.id = "player";
+      player.textContent = "JW";
+      map.appendChild(player);
+    }
+
+    function getMapNodeLabel(title = "") {
+      const text = String(title);
+
+      if (text.includes("나랏말싸미")) {
+        return "나랏말싸미";
+      }
+
+      if (text.includes("Chip-VM")) {
+        return "Chip-VM DBPC";
+      }
+
+      if (text.includes("Olympic")) {
+        return "Olympic Destroyer";
+      }
+
+      if (text.includes("CVE-2024-39097")) {
+        return "CVE-2024-39097";
+      }
+
+      if (text.includes("D Plus")) {
+        return "D Plus";
+      }
+
+      return text;
+    }
+
+    function updatePlayer(autoOpen = false) {
+      const player = document.getElementById("player");
+      if (!player) return;
+
+      player.style.gridColumn = state.x;
+      player.style.gridRow = state.y;
+
+      const node = state.nodes.find((n) => n.x === state.x && n.y === state.y);
+      state.selected = node || null;
+
+      state.nodes.forEach((n) => {
+        if (n.el) n.el.classList.remove("active");
+      });
+
+      if (node) {
+        node.el.classList.add("active");
+        activateNode(node);
+
+        if (autoOpen) {
+          setTimeout(() => openNode(node), 120);
+        }
+      } else {
+        document.getElementById("active-quest").innerHTML = `
+          <strong>EMPTY TILE</strong>
+          <p>현재 위치에는 미션 노드가 없습니다. WASD로 이동해서 노드를 찾아보세요.</p>
+        `;
+      }
+    }
+
+    function activateNode(node) {
+      const box = document.getElementById("active-quest");
+
+      box.innerHTML = `
+        <strong>${escapeHtml(node.title)}</strong>
+        <p>${escapeHtml(shorten(node.desc, 130))}</p>
+      `;
+    }
+
+    function openNode(node) {
+      if (!node) return;
+
+      if (node.type === "project") {
+        openModal(node.project);
+        return;
+      }
+
+      if (node.type === "section" && node.target) {
+        document.getElementById(node.target)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+      }
+    }
+
+    function bindControls() {
+      document.addEventListener("keydown", (e) => {
+        const tag = e.target.tagName ? e.target.tagName.toLowerCase() : "";
+
+        if (tag === "input" || tag === "textarea" || e.target.isContentEditable) {
+          return;
+        }
+
+        if (document.getElementById("modal").classList.contains("open")) {
+          return;
+        }
+
+        const key = e.key.toLowerCase();
+
+        if (["w", "a", "s", "d", "arrowup", "arrowleft", "arrowdown", "arrowright"].includes(key)) {
+          e.preventDefault();
+
+          const prevX = state.x;
+          const prevY = state.y;
+
+          if (key === "w" || key === "arrowup") state.y = Math.max(1, state.y - 1);
+          if (key === "s" || key === "arrowdown") state.y = Math.min(5, state.y + 1);
+          if (key === "a" || key === "arrowleft") state.x = Math.max(1, state.x - 1);
+          if (key === "d" || key === "arrowright") state.x = Math.min(7, state.x + 1);
+
+          updatePlayer(prevX !== state.x || prevY !== state.y);
+        }
+
+        if (key === "e" || key === "enter") {
+          if (state.selected) {
+            openNode(state.selected);
+          }
+        }
+      });
+    }
+
+    function renderMissions(projects) {
+      const grid = document.getElementById("projects-grid");
+      grid.innerHTML = "";
+
+      if (!projects.length) {
+        grid.innerHTML = '<p class="empty">검색 결과가 없습니다.</p>';
+        return;
+      }
+
+      projects.forEach((project, index) => {
+        grid.appendChild(createMissionCard(project, index));
+      });
+    }
+
+    function createMissionCard(project, index) {
+      const card = document.createElement("article");
+      card.className = "mission-card";
+
+      const cover = document.createElement("div");
+      cover.className = "mission-cover";
+
+      const rank = document.createElement("div");
+      rank.className = "rank";
+      rank.textContent = `MISSION ${String(index + 1).padStart(2, "0")}`;
+
+      const img = document.createElement("img");
+      img.src = project.displayImage || "";
+      img.alt = project.title || "project image";
+      img.loading = "lazy";
+
+      img.onerror = () => {
+        cover.innerHTML = "";
+        cover.style.display = "grid";
+        cover.style.placeItems = "center";
+        cover.innerHTML = `<div style="font-size:4rem;font-weight:1000;text-shadow:4px 4px 0 #000;">${getIcon(project.category)}</div>`;
+        cover.appendChild(rank);
+      };
+
+      cover.appendChild(img);
+      cover.appendChild(rank);
+
+      const body = document.createElement("div");
+      body.className = "mission-body";
+
+      const metaRow = document.createElement("div");
+      metaRow.className = "meta-row";
+
+      [project.category, project.period].filter(Boolean).forEach((item) => {
+        const meta = document.createElement("span");
+        meta.className = "meta";
+        meta.textContent = item;
+        metaRow.appendChild(meta);
+      });
+
+      const title = document.createElement("h3");
+      title.textContent = project.title || "제목 없는 프로젝트";
+
+      const desc = document.createElement("p");
+      desc.textContent = project.description || "설명이 없습니다.";
+
+      body.append(metaRow, title, desc);
+
+      if (project.role) {
+        const role = document.createElement("div");
+        role.className = "role-box";
+        role.textContent = "ROLE :: " + project.role;
+        body.appendChild(role);
+      }
+
+      const tags = document.createElement("div");
+      tags.className = "tags";
+
+      const allTags = [
+        ...(Array.isArray(project.tags) ? project.tags : []),
+        ...(Array.isArray(project.tech_stack) ? project.tech_stack : [])
+      ];
+
+      [...new Set(allTags)].slice(0, 8).forEach((tagText) => {
+        const tag = document.createElement("span");
+        tag.className = "tag";
+        tag.textContent = tagText;
+        tags.appendChild(tag);
+      });
+
+      const actions = document.createElement("div");
+      actions.className = "card-actions";
+
+      const detailBtn = document.createElement("button");
+      detailBtn.className = "small-btn";
+      detailBtn.type = "button";
+      detailBtn.textContent = "MISSION DETAIL";
+      detailBtn.addEventListener("click", () => openModal(project));
+
+      const linkBtn = document.createElement("a");
+      linkBtn.className = "small-btn ghost";
+      linkBtn.textContent = "OPEN LINK";
+      linkBtn.href = project.link && project.link !== "#" ? project.link : "#";
+      linkBtn.target = "_blank";
+      linkBtn.rel = "noopener noreferrer";
+
+      actions.append(detailBtn, linkBtn);
+      body.append(tags, actions);
+      card.append(cover, body);
+
+      return card;
+    }
+
+    function openModal(project) {
+      document.getElementById("modal-title").textContent = project.title || "Mission Detail";
+
+      const content = document.getElementById("modal-content");
+      content.className = "report-grid";
+      content.innerHTML = "";
+
+      const overview = document.createElement("section");
+      overview.className = "report-overview";
+
+      const badges = [
+        project.category,
+        project.period,
+        ...(Array.isArray(project.tags) ? project.tags.slice(0, 4) : [])
+      ]
+        .filter(Boolean)
+        .map((item) => `<span>${escapeHtml(String(item))}</span>`)
+        .join("");
+
+      overview.innerHTML = `
+        <p class="report-kicker">REPORT OVERVIEW</p>
+        <h4>${escapeHtml(project.title || "제목 없는 보고서")}</h4>
+        <p>${escapeHtml(project.description || "보고서 요약이 없습니다.")}</p>
+        <div class="report-badges">${badges}</div>
+      `;
+
+      content.appendChild(overview);
+
+      const sections = [
+        ["role", "담당 역할", "이 프로젝트에서 본인이 맡은 역할입니다."],
+        ["analysis_target", "분석 대상", "보고서에서 분석한 대상 또는 환경입니다."],
+        ["vulnerability_type", "취약점 종류", "분석한 취약점의 유형입니다."],
+        ["features", "주요 기능", "프로젝트나 분석에서 핵심이 되는 기능입니다."],
+        ["key_findings", "핵심 분석 결과", "분석 과정에서 확인한 중요한 내용입니다."],
+        ["ioc_summary", "IOC 요약", "침해지표나 탐지에 활용할 수 있는 정보입니다."],
+        ["mitigation", "대응 방안", "문제를 완화하거나 방어하기 위한 방법입니다."],
+        ["tech_stack", "사용 기술", "프로젝트에 사용된 기술이나 도구입니다."],
+        ["learned", "배운 점", "프로젝트를 통해 학습한 내용입니다."],
+        ["tags", "키워드 태그", "검색과 분류에 사용되는 키워드입니다."],
+        ["link", "참고 링크", "프로젝트 또는 보고서와 연결된 링크입니다."]
+      ];
+
+      let sectionNumber = 1;
+
+      sections.forEach(([key, label, description]) => {
+        if (!hasReportValue(project[key])) {
+          return;
+        }
+
+        const section = document.createElement("section");
+        section.className = sectionNumber <= 3 ? "report-section important" : "report-section";
+
+        section.innerHTML = `
+          <div class="report-section-title">
+            <span>${String(sectionNumber).padStart(2, "0")}</span>
+            <strong>${label}</strong>
+          </div>
+          <p class="report-section-desc">${description}</p>
+          <div class="report-content">
+            ${formatReportValue(project[key])}
+          </div>
+        `;
+
+        content.appendChild(section);
+        sectionNumber += 1;
+      });
+
+      document.getElementById("modal").classList.add("open");
+    }
+
+    function bindModal() {
+      document.getElementById("close-modal").addEventListener("click", closeModal);
+
+      document.getElementById("modal").addEventListener("click", (e) => {
+        if (e.target.id === "modal") {
+          closeModal();
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          closeModal();
+        }
+      });
+    }
+
+    function closeModal() {
+      document.getElementById("modal").classList.remove("open");
+    }
+
+    function hasReportValue(value) {
+      if (value === undefined || value === null) {
+        return false;
+      }
+
+      if (Array.isArray(value)) {
+        return value.length > 0;
+      }
+
+      if (typeof value === "object") {
+        return Object.keys(value).length > 0;
+      }
+
+      return String(value).trim() !== "";
+    }
+
+    function formatReportValue(value) {
+      if (Array.isArray(value)) {
+        return `
+          <ul class="report-list">
+            ${value.map((item) => `<li>${escapeHtml(String(item))}</li>`).join("")}
+          </ul>
+        `;
+      }
+
+      if (typeof value === "object") {
+        return `<pre class="report-code">${escapeHtml(JSON.stringify(value, null, 2))}</pre>`;
+      }
+
+      const text = String(value).trim();
+
+      if (text.startsWith("http")) {
+        return `
+          <a class="report-link" href="${escapeHtml(text)}" target="_blank" rel="noopener noreferrer">
+            링크 열기
+          </a>
+        `;
+      }
+
+      return text
+        .split(/\n{2,}|\r?\n/)
+        .filter(Boolean)
+        .map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`)
+        .join("");
+    }
+
+    function getIcon(category = "") {
+      const c = String(category).toLowerCase();
+
+      if (c.includes("vulnerability")) return "⚠";
+      if (c.includes("malware")) return "☣";
+      if (c.includes("monitoring")) return "◆";
+      if (c.includes("security")) return "◇";
+      return "✦";
+    }
+
+    function shorten(text, max) {
+      const t = String(text || "");
+      return t.length > max ? t.slice(0, max) + "..." : t;
+    }
+
+    function escapeHtml(text) {
+      return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function createChatbot() {
+      const root = document.getElementById("chatbot-widget");
+
+      root.innerHTML = `
+        <div class="rag-terminal" id="rag-terminal">
+          <button class="rag-open" id="rag-open" type="button">
+            <span class="rag-icon">◈</span>
+            <span class="rag-open-text">
+              <strong>RAG ASSISTANT</strong>
+              <small></small>
+            </span>
+            <span class="rag-plus">+</span>
+          </button>
+
+          <section class="rag-panel" id="rag-panel">
+            <header class="rag-header">
+              <div>
+                <strong>RAG ASSISTANT</strong>
+                <small></small>
+              </div>
+              <button class="rag-close" id="rag-close" type="button">—</button>
+            </header>
+
+            <div class="rag-messages" id="rag-messages">
+              <div class="rag-msg bot">
+                <span class="rag-label">SYSTEM</span>
+                <p>프로젝트에 대해 질문하면 VectorDB에서 관련 내용을 검색해 답변합니다.\n예시: D Plus는 어떤 프로젝트야?</p>
+              </div>
+            </div>
+
+            <form class="rag-form" id="rag-form">
+              <input id="rag-input" type="text" placeholder="질문을 입력하세요..." autocomplete="off" />
+              <button type="submit">SEND</button>
+            </form>
+          </section>
+        </div>
+      `;
+
+      const terminal = document.getElementById("rag-terminal");
+      const openBtn = document.getElementById("rag-open");
+      const closeBtn = document.getElementById("rag-close");
+      const form = document.getElementById("rag-form");
+      const input = document.getElementById("rag-input");
+      const messages = document.getElementById("rag-messages");
+
+      openBtn.addEventListener("click", () => {
+        terminal.classList.add("open");
+        setTimeout(() => input.focus(), 100);
+      });
+
+      closeBtn.addEventListener("click", () => {
+        terminal.classList.remove("open");
+      });
+
+      form.addEventListener("submit", async (event) => {
+        event.preventDefault();
+
+        const question = input.value.trim();
+        if (!question) return;
+
+        input.value = "";
+        addChatMessage("user", question);
+        const loading = addChatMessage("bot", "VectorDB 검색 중...");
+
+        try {
+          const response = await fetch(`${API_BASE_URL}/ask`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ question })
+          });
+
+          if (!response.ok) {
+            throw new Error("API 요청 실패");
+          }
+
+          const data = await response.json();
+          loading.remove();
+
+          const answer = data.answer || data.response || data.result || "답변을 가져오지 못했습니다.";
+          addChatMessage("bot", answer);
+        } catch (error) {
+          loading.remove();
+          addChatMessage(
+            "bot",
+            "서버 연결에 실패했습니다. API 서버가 켜져 있는지 확인하세요.\\n\\npython -m uvicorn server.api:app --host 127.0.0.1 --port 8000 --reload"
+          );
+        }
+      });
+
+      function addChatMessage(type, text) {
+        const msg = document.createElement("div");
+        msg.className = `rag-msg ${type}`;
+
+        const label = document.createElement("span");
+        label.className = "rag-label";
+        label.textContent = type === "user" ? "YOU" : "AI";
+
+        const body = document.createElement("p");
+        body.textContent = text;
+
+        msg.append(label, body);
+        messages.appendChild(msg);
+        messages.scrollTop = messages.scrollHeight;
+
+        return msg;
+      }
+    }
+
+    function setupThemeToggle() {
+      const button = document.getElementById("theme-toggle");
+      const icon = document.getElementById("theme-icon");
+      const text = document.getElementById("theme-text");
+
+      if (!button || !icon || !text) {
+        return;
+      }
+
+      const savedTheme = localStorage.getItem("portfolio-theme") || "dark";
+      applyTheme(savedTheme);
+
+      button.addEventListener("click", () => {
+        const currentTheme = document.body.dataset.theme === "light" ? "light" : "dark";
+        const nextTheme = currentTheme === "light" ? "dark" : "light";
+
+        applyTheme(nextTheme);
+        localStorage.setItem("portfolio-theme", nextTheme);
+      });
+
+      function applyTheme(theme) {
+        document.body.dataset.theme = theme;
+
+        if (theme === "light") {
+          icon.textContent = "🌙";
+          text.textContent = "DARK";
+        } else {
+          icon.textContent = "☀";
+          text.textContent = "LIGHT";
+        }
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+{
+  "id": "cve-2024-39097-analysis",
+  "title": "CVE-2024-39097 분석 보고서",
+  "category": "Vulnerability Analysis",
+  "description": "그누보드 6.0.4 이하 버전에서 발생한 Open Redirect 취약점을 분석한 보고서입니다. 로그인 과정에서 리다이렉트 URL 검증이 충분하지 않아 사용자가 의도하지 않은 외부 사이트로 이동할 수 있는 문제를 정리했습니다.",
+  "role": "개인 분석 보고서 / 취약점 원인 분석 및 재현 흐름 정리",
+  "period": "2026.05",
+  "analysis_target": "그누보드 6.0.4 이하 버전",
+  "vulnerability_type": "Open Redirect",
+  "tech_stack": ["Web Security", "CVE Analysis", "Open Redirect", "Nuclei", "Gnuboard"],
+  "features": [
+    "취약 버전 환경 구축",
+    "로그인 리다이렉트 파라미터 동작 분석",
+    "URL 검증 로직 미흡 원인 정리",
+    "정상 로그인 이후 외부 사이트 이동 가능성 확인",
+    "피싱 공격으로 악용될 수 있는 위험성 분석",
+    "Nuclei 템플릿 등록 경험 정리"
+  ],
+  "key_findings": [
+    "취약점의 핵심 원인은 로그인 과정에서 리다이렉트 URL 검증이 부족하다는 점입니다.",
+    "외부 주소 형식이 전달될 경우 정상 로그인 이후 사용자가 의도하지 않은 사이트로 이동할 수 있습니다.",
+    "Open Redirect는 피싱 공격과 결합될 경우 위험성이 커질 수 있습니다.",
+    "리다이렉트 대상은 내부 경로만 허용하거나 허용 목록 기반으로 검증해야 합니다."
+  ],
+  "mitigation": [
+    "리다이렉트 URL에 외부 도메인이 들어가지 못하도록 검증해야 합니다.",
+    "상대 경로만 허용하거나 허용된 도메인 목록 기반으로 이동 대상을 제한해야 합니다.",
+    "로그인 이후 이동할 URL을 서버 측에서 안전하게 검증해야 합니다.",
+    "보안 패치가 적용된 버전으로 업데이트해야 합니다."
+  ],
+  "learned": [
+    "Open Redirect 취약점의 원리와 위험성을 학습했습니다.",
+    "로그인 과정에서 URL 파라미터 검증이 왜 중요한지 이해했습니다.",
+    "취약점 분석 결과를 CVE 보고서 형태로 정리하는 방법을 경험했습니다.",
+    "Nuclei 템플릿을 통해 취약점 탐지 자동화 흐름을 학습했습니다."
+  ],
+  "summary_for_rag": "이 보고서는 CVE-2024-39097을 분석한 문서입니다. 그누보드 6.0.4 이하 버전의 로그인 과정에서 리다이렉트 URL 검증이 미흡하여 Open Redirect가 발생할 수 있음을 정리했습니다. 대응 방안으로 상대 경로 제한, 허용 목록 기반 검증, 보안 패치 적용을 제시했습니다.",
+  "tags": ["CVE-2024-39097", "Open Redirect", "Web Security", "Gnuboard", "Nuclei", "Vulnerability Analysis"],
+  "link": "#",
+  "image": "assets/projects/cve-login-page.png",
+  "images": [
+    {
+      "path": "assets/projects/cve-login-page.png",
+      "caption": "그누보드 로그인 페이지에서 리다이렉트 파라미터를 분석하는 화면입니다."
+    },
+    {
+      "path": "assets/projects/cve-redirect-result.png",
+      "caption": "로그인 이후 외부 사이트로 이동되는 Open Redirect 동작 확인 화면입니다."
+    }
+  ]
+}
